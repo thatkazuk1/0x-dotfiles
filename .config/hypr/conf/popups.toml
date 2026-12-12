@@ -1,0 +1,37 @@
+# Browser pop-up windows that float in the centre instead of tiling.
+#
+# Read by scripts/popup-float.py. Hyprland decides `float` once, when a window
+# opens, and Firefox sets its window title only after that, so a plain windowrule
+# cannot match these windows. The script reacts to the title event instead.
+#
+# A window floats when ALL of these hold:
+#   - its class matches `browsers`,
+#   - its title matches the `title` of one [[popup]] below, and
+#   - it opened less than `settle_seconds` ago. This keeps a normal window from
+#     floating later, when you switch to a tab with a matching title.
+# Patterns are Python regular expressions, matched anywhere in the title.
+
+width = 600
+height = 750
+settle_seconds = 10
+
+browsers = '^(firefox.*|zen.*|librewolf|google-chrome.*|chromium.*|brave-browser.*|microsoft-edge.*|vivaldi.*)$'
+
+[[popup]]
+name = "Firefox extension window"
+title = '^Extension: \('
+
+[[popup]]
+name = "Bitwarden"
+title = '(?i)bitwarden'
+
+[[popup]]
+name = "Pocket ID sign-in"
+title = '(?i)kazuki'
+
+# Add a window of another size with its own width and height:
+# [[popup]]
+# name = "Example"
+# title = '^Authorize\b'
+# width = 500
+# height = 640
