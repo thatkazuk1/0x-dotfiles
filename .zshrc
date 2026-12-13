@@ -173,6 +173,9 @@ setopt HIST_BEEP
 # Correction
 setopt correct
 setopt correctall
+# correctall rewrites every argument, so `hyprshell config edit` prompts to
+# "correct" config -> .config. Skip spell-correction for hyprshell entirely.
+alias hyprshell='nocorrect hyprshell'
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
@@ -207,7 +210,6 @@ export INFOPATH="$INFOPATH:$HOME/texlive/2022/texmf-dist/doc/info"
 export KUBECONFIG="$HOME/.talos/config/kubeconfig"
 export TALOSCONFIG="$HOME/.talos/config/talosconfig"
 
-
 # Change terminal title to reflect current directory
 # PROMPT_COMMAND='echo -ne "\033]0;$(basename "$(pwd)")\007"'
 
@@ -226,4 +228,10 @@ eval "$(atuin init zsh)"
 
 # opencode
 export PATH=/home/oxdfa/.opencode/bin:$PATH
+
+# Rust - cargo
 export PATH="$HOME/.cargo/bin:$PATH"
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/oxdfa/.local/bin:$PATH"
