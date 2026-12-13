@@ -1,0 +1,3 @@
+[submodule ".config/hypr/scripts/hyprhelp"]
+	path = .config/hypr/scripts/hyprhelp
+	url = https://github.com/Yosh145/HyprHelp.git
