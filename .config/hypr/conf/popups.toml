@@ -27,9 +27,16 @@ title = '(?i)bitwarden'
 
 [[popup]]
 name = "Pocket ID sign-in"
-# Pocket ID names its page "Sign in to <app>". The browser name must follow at
-# once, so titles such as "Sign in to GitHub · GitHub" do not match.
-title = '^Sign in to [^·|]+ [—-] (Mozilla Firefox|Google Chrome|Chromium|Brave|Microsoft Edge)$'
+# Pocket ID names its page "Sign in to <app>". The browser name must follow,
+# with an optional profile name between (Edge adds one), so titles such as
+# "Sign in to GitHub · GitHub" do not match.
+title = '^Sign in to [^·|]+ [—-] (.+ - )?(Mozilla Firefox|Google Chrome|Chromium|Brave|Microsoft\W*Edge)$'
+
+[[popup]]
+name = "Google sign-in"
+# The account chooser of "Sign in with Google" is titled "Sign in - Google
+# Accounts". The browser name and profile name follow, and they differ by browser.
+title = '^Sign in - Google Accounts\b'
 
 # Add a window of another size with its own width and height:
 # [[popup]]
